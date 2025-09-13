@@ -115,6 +115,14 @@
       }
     ]
   },
+  "destroy_death_block": {
+    "sounds": [
+      {
+        "name": "obsidanum:destroy_death_block",
+        "stream": true
+      }
+    ]
+  },
   "rezolv_the_tale_of_the_vanished_order": {
     "sounds": [
       {

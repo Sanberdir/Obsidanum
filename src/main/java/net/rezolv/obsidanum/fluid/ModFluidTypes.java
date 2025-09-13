@@ -23,15 +23,14 @@ public class ModFluidTypes {
             FluidType.Properties.create()
                     .lightLevel(15) // Устанавливает уровень света, излучаемого лавой
                     .density(2) // Устанавливает плотность жидкости
-                    .viscosity(2) // Устанавливает вязкость жидкости
+                    .viscosity(80) // Устанавливает вязкость жидкости
                     .fallDistanceModifier(1)
-                    .canDrown(true) // Устанавливает, можно ли утонуть в жидкости
+                    .canDrown(false) // Устанавливает, можно ли утонуть в жидкости
                     .canHydrate(false) // Устанавливает, может ли жидкость увлажнять блоки
                     .sound(SoundAction.get("drink"),
                     SoundEvents.LAVA_POP)
                     .sound(SoundAction.get("swim"),
-
-                            SoundEvents.LAVA_POP)
+                    SoundEvents.LAVA_POP)
     );
 
 

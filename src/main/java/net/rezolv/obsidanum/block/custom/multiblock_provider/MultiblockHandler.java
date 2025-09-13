@@ -41,18 +41,18 @@ public class MultiblockHandler {
     public static final Vec3i CENTER_INDEX = Vec3i.ZERO; // Индекс центрального блока (0,0,0)
 
     // Названия свойств для размеров
-    protected static final String WIDTH = "width";  // Ширина (X-ось)
-    protected static final String HEIGHT = "height"; // Высота (Y-ось)
-    protected static final String DEPTH = "depth";   // Глубина (Z-ось)
+    public static final String WIDTH = "width";  // Ширина (X-ось)
+    public static final String HEIGHT = "height"; // Высота (Y-ось)
+    public static final String DEPTH = "depth";   // Глубина (Z-ось)
 
     /* Свойства для индексов по осям */
     // Свойства для ширины (X-ось)
-    protected static final IntegerProperty WIDTH_1_2 = IntegerProperty.create(WIDTH, 1, 2);
-    protected static final IntegerProperty WIDTH_0_2 = IntegerProperty.create(WIDTH, 0, 2);
+    public static final IntegerProperty WIDTH_1_2 = IntegerProperty.create(WIDTH, 1, 2);
+    public static final IntegerProperty WIDTH_0_2 = IntegerProperty.create(WIDTH, 0, 2);
 
     // Свойства для высоты (Y-ось)
-    protected static final IntegerProperty HEIGHT_1_2 = IntegerProperty.create(HEIGHT, 1, 2);
-    protected static final IntegerProperty HEIGHT_0_2 = IntegerProperty.create(HEIGHT, 0, 2);
+    public static final IntegerProperty HEIGHT_1_2 = IntegerProperty.create(HEIGHT, 1, 2);
+    public static final IntegerProperty HEIGHT_0_2 = IntegerProperty.create(HEIGHT, 0, 2);
 
     // Свойства для глубины (Z-ось)
     protected static final IntegerProperty DEPTH_1_2 = IntegerProperty.create(DEPTH, 1, 2);

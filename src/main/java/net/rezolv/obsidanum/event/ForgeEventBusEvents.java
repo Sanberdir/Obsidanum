@@ -27,13 +27,16 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.rezolv.obsidanum.Obsidanum;
+import net.rezolv.obsidanum.block.custom.BlackDeathBlock;
 import net.rezolv.obsidanum.effect.EffectsObs;
 import net.rezolv.obsidanum.item.ItemsObs;
 import net.rezolv.obsidanum.item.custom.EnchantedScroll;
@@ -55,6 +58,21 @@ public class ForgeEventBusEvents {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         UpgradeCommand.register(event.getDispatcher());
+    }
+    @SubscribeEvent
+    public static void onLivingDrops(LivingDropsEvent event) {
+        // Проверяем, находится ли моб внутри нашего блока
+        BlockPos pos = event.getEntity().blockPosition();
+        if (event.getEntity().level().getBlockState(pos).getBlock() instanceof BlackDeathBlock) {
+            event.getDrops().clear(); // Убираем все предметы
+        }
+    }
+    @SubscribeEvent
+    public static void onLivingExperienceDrop(LivingExperienceDropEvent event) {
+        BlockPos pos = event.getEntity().blockPosition();
+        if (event.getEntity().level().getBlockState(pos).getBlock() instanceof BlackDeathBlock) {
+            event.setDroppedExperience(0); // убираем опыт
+        }
     }
     @SubscribeEvent
     public static void onBlockBreakObsidanAxe(BlockEvent.BreakEvent event) {

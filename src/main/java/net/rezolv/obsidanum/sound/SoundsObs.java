@@ -20,6 +20,7 @@ public class SoundsObs {
     public static final RegistryObject<SoundEvent> LEARN = registerSoundEvents("learn");
     public static final RegistryObject<SoundEvent> OBSIDIAN_TOTEM = registerSoundEvents("obsidian_totem");
     public static final RegistryObject<SoundEvent> OBSIDIAN_TABLET_ACTIVE = registerSoundEvents("obsidian_tablet_active");
+    public static final RegistryObject<SoundEvent> DESTROY_DEATH_BLOCK = registerSoundEvents("destroy_death_block");
     public static final RegistryObject<SoundEvent> FLASH = registerSoundEvents("flash");
     public static final RegistryObject<SoundEvent> HAMMER_FORGE = registerSoundEvents("hammer_forge");
     public static final RegistryObject<SoundEvent> OBSIDIAN_ELEMENTAL_AMBIENT = registerSoundEvents("obsidian_elemental_ambient");

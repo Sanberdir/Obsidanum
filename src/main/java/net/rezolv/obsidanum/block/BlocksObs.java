@@ -14,6 +14,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.rezolv.obsidanum.Obsidanum;
 import net.rezolv.obsidanum.block.custom.*;
+import net.rezolv.obsidanum.block.custom.azure_obsidian_door.AzureObsidianDoor;
 import net.rezolv.obsidanum.block.custom.large_urn.LargeUrnMultiBlock;
 import net.rezolv.obsidanum.block.custom.ritual_drum.RitualDrum;
 import net.rezolv.obsidanum.chests.block.AzureObsidianChestBlock;
@@ -70,6 +71,10 @@ public class BlocksObs {
     public static final RegistryObject<Block> RITUAL_DRUM = registerBlock("ritual_drum",
             () -> new RitualDrum(BlockBehaviour.Properties.of().noCollission().strength(-1.0F, 3600000.0F)
                     .sound(SoundType.AMETHYST)));
+
+    public static final RegistryObject<Block> BLACK_DEATH_BLOCK = registerBlock("black_death_block",
+            () -> new BlackDeathBlock(BlockBehaviour.Properties.of().noCollission().strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.EMPTY)));
 
     public static final RegistryObject<Block> RIGHT_FORGE_SCROLL = registerBlock("right_forge_scroll",
             () -> new RightForgeScroll(BlockBehaviour.Properties.of().noOcclusion().strength(-1.0F, 3600000.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
@@ -247,8 +252,8 @@ public class BlocksObs {
                         return 7;
                     })));
     
-    public static final RegistryObject<Block> OBSIDIAN_DOOR = registerBlock("obsidian_door",
-            () -> new ObsidianDoor(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F)
+    public static final RegistryObject<Block> AZURE_OBSIDIAN_DOOR = registerBlock("azure_obsidian_door",
+            () -> new AzureObsidianDoor(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noOcclusion()
                     .noLootTable().sound(SoundType.GLASS)));
 
 

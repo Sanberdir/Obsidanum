@@ -14,9 +14,11 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -95,7 +97,50 @@ public abstract class AbstractMagicArrow extends Projectile {
         Vec3 motion = this.getDeltaMovement();
         this.setDeltaMovement(motion.x, motion.y + VERTICAL_OFFSET, motion.z);
     }
+    @Override
+    protected void onHit(HitResult pResult) {
+        super.onHit(pResult);
+        this.discard();
+        if (!this.level().isClientSide) {
+            // Звук колокола
+            this.level().playSound(
+                    null,
+                    this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.BELL_BLOCK,
+                    SoundSource.NEUTRAL,
+                    1.0F,
+                    1.0F
+            );
 
+            // Частица взрыва
+            ((ServerLevel)this.level()).sendParticles(
+                    ParticleTypes.EXPLOSION,
+                    this.getX(), this.getY(), this.getZ(),
+                    1,
+                    0.0D, 0.0D, 0.0D,
+                    0.0D
+            );
+
+            // Урон мобам в радиусе 3 блоков
+            double radius = 3.0D;
+            AABB area = new AABB(
+                    this.getX() - radius, this.getY() - radius, this.getZ() - radius,
+                    this.getX() + radius, this.getY() + radius, this.getZ() + radius
+            );
+
+            List<LivingEntity> entities = this.level().getEntitiesOfClass(
+                    LivingEntity.class,
+                    area,
+                    e -> e != null && e.isAlive() && e != this.getOwner()
+            );
+
+            DamageSource source = this.level().damageSources().explosion(this, this.getOwner());
+
+            for (LivingEntity entity : entities) {
+                entity.hurt(source, 6.0F); // Наносим 6 единиц урона
+            }
+        }
+    }
     @Override
     protected void defineSynchedData() {
         this.entityData.define(ID_FLAGS, (byte)0);
@@ -141,6 +186,7 @@ public abstract class AbstractMagicArrow extends Projectile {
             this.yRotO = this.getYRot();
         }
     }
+    private int ageTicks = 0;
 
     @Override
     public void tick() {
@@ -152,6 +198,13 @@ public abstract class AbstractMagicArrow extends Projectile {
 
         boolean flag = this.isNoPhysics();
         Vec3 vec3 = this.getDeltaMovement();
+        ageTicks++;
+
+        if (ageTicks <= 10) { // 2 секунды * 20 тиков = 40
+            Vec3 motion = this.getDeltaMovement();
+            Vec3 slowed = motion.scale(1.0 / 1.5);
+            this.setDeltaMovement(slowed);
+        }
 
         if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
             double d0 = vec3.horizontalDistance();
@@ -277,7 +330,7 @@ public abstract class AbstractMagicArrow extends Projectile {
             }
             this.piercingIgnoreEntityIds.add(entity.getId());
         }
-
+        this.discard();
         if (this.isCritArrow()) {
             long j = this.random.nextInt(i / 2 + 2);
             i = (int)Math.min(j + i, 2147483647L);
@@ -303,9 +356,6 @@ public abstract class AbstractMagicArrow extends Projectile {
             if (flag) return;
 
             if (entity instanceof LivingEntity livingentity) {
-                if (!this.level().isClientSide && this.getPierceLevel() <= 0) {
-                    livingentity.setArrowCount(livingentity.getArrowCount() + 1);
-                }
 
                 if (this.knockback > 0) {
                     double d0 = Math.max(0.0F, 1.0F - livingentity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
@@ -362,6 +412,7 @@ public abstract class AbstractMagicArrow extends Projectile {
         this.homingTarget = null;
         this.lastState = this.level().getBlockState(pResult.getBlockPos());
         super.onHitBlock(pResult);
+        this.discard();
 
         Vec3 vec3 = pResult.getLocation().subtract(this.getX(), this.getY(), this.getZ());
         this.setDeltaMovement(vec3);

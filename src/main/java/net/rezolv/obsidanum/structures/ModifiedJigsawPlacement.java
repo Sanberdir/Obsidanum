@@ -93,9 +93,9 @@ public class ModifiedJigsawPlacement {
 
             // "Clear code"
 
-            int bX = Math.abs(boundingbox.getXSpan() / 2);
+            int bX = Math.abs(boundingbox.getXSpan()*2);
 
-            int bZ = Math.abs(boundingbox.getZSpan() / 2);
+            int bZ = Math.abs(boundingbox.getZSpan()/2);
 
             int l = boundingbox.minY() + poolelementstructurepiece.getGroundLevelDelta();
             poolelementstructurepiece.move(-bX, k - l, -bZ);
@@ -306,7 +306,7 @@ public class ModifiedJigsawPlacement {
                                                 boundingbox3.encapsulate(new BlockPos(boundingbox3.minX(), boundingbox3.minY() + j2, boundingbox3.minZ()));
                                             }
 
-                                            if (!Shapes.joinIsNotEmpty(mutableobject1.getValue(), Shapes.create(AABB.of(boundingbox3).deflate(0.25D)), BooleanOp.ONLY_SECOND)) {
+                                            if (!Shapes.joinIsNotEmpty(mutableobject1.getValue(), Shapes.create(AABB.of(boundingbox3).deflate(0.50D)), BooleanOp.ONLY_SECOND)) {
                                                 mutableobject1.setValue(Shapes.joinUnoptimized(mutableobject1.getValue(), Shapes.create(AABB.of(boundingbox3)), BooleanOp.ONLY_FIRST));
                                                 int i3 = p_227265_.getGroundLevelDelta();
                                                 int k2;

@@ -21,9 +21,11 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.rezolv.obsidanum.Obsidanum;
 import net.rezolv.obsidanum.block.block_entity_models.HammerForgeModel;
 import net.rezolv.obsidanum.block.entity.ModBlockEntities;
+import net.rezolv.obsidanum.block.entity.renderer.BlackDeathBlockRenderer;
 import net.rezolv.obsidanum.block.entity.renderer.ForgeCrucibleEntityRenderer;
 import net.rezolv.obsidanum.block.entity.renderer.HammerForgeRenderer;
 import net.rezolv.obsidanum.block.entity.renderer.PranaCrystallRenderer;
+import net.rezolv.obsidanum.block.entity.renderer.render_azure_obsidian_door.AzureObsidianDoorRenderer;
 import net.rezolv.obsidanum.effect.effects.effect_overlay.ConfusionOverlay;
 import net.rezolv.obsidanum.effect.effects.effect_overlay.PreConfusionOverlay;
 import net.rezolv.obsidanum.entity.ModEntities;
@@ -95,6 +97,8 @@ public class ModEventBusClientEvents {
     @SubscribeEvent
     public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.FORGE_CRUCIBLE.get(), ForgeCrucibleEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.AZURE_OBSIDIAN_DOOR.get(), AzureObsidianDoorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BLACK_DEATH_BLOCK.get(), BlackDeathBlockRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlockEntities.HAMMER_FORGE.get(), HammerForgeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PRANA_CRYSTALL.get(), PranaCrystallRenderer::new);

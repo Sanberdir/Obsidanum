@@ -110,6 +110,7 @@ public class Obsidanum {
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModItemEntities.ENTITY_TYPES.register(modEventBus);
         CreativeTabObs.CREATIVE_MODE_TABS.register(modEventBus);
+
         MinecraftForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
         MinecraftForge.EVENT_BUS.register(new BlockBreakEventHandler());

@@ -89,7 +89,7 @@ public class CreativeTabObs extends CreativeModeTab {
                         pOutput.accept(BlocksObs.MOLDY_OBSIDIAN_POLISHED.get());
                         pOutput.accept(BlocksObs.MOLDY_OBSIDIAN_POLISHED_FENCE.get());
                         pOutput.accept(BlocksObs.CRACKED_OBSIDIAN_POLISHED.get());
-                        pOutput.accept(BlocksObs.OBSIDIAN_DOOR.get());
+                        pOutput.accept(BlocksObs.AZURE_OBSIDIAN_DOOR.get());
                         pOutput.accept(BlocksObs.CARVED_OBSIDIAN_BRICKS.get());
                         pOutput.accept(BlocksObs.OBSIDIAN_POLISHED_STAIRS.get());
                         pOutput.accept(BlocksObs.MOLDY_OBSIDIAN_POLISHED_STAIRS.get());
@@ -142,6 +142,7 @@ public class CreativeTabObs extends CreativeModeTab {
 
                         pOutput.accept(BlocksObs.PRANA_CRYSTALL.get());
                         pOutput.accept(BlocksObs.RITUAL_DRUM.get());
+                        pOutput.accept(BlocksObs.BLACK_DEATH_BLOCK.get());
                         pOutput.accept(ItemsObs.OBSIDAN_SIGN.get());
                         pOutput.accept(ItemsObs.OBSIDAN_HANGING_SIGN.get());
                         pOutput.accept(BlocksObs.OBSIDAN_PLANKS.get());

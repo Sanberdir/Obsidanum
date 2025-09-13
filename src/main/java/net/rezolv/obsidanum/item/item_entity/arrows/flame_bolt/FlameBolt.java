@@ -88,30 +88,47 @@ public class FlameBolt extends AbstractArrow {
             Vec3 hitDirection = new Vec3(0, 1, 0);
             if (hitResult instanceof BlockHitResult blockHit) {
                 hitDirection = Vec3.atLowerCornerOf(blockHit.getDirection().getNormal());
+            } else if (hitResult instanceof EntityHitResult entityHit) {
+                Vec3 entityCenter = entityHit.getEntity().getBoundingBox().getCenter();
+                hitDirection = this.position().subtract(entityCenter).normalize();
             }
             this.discard();
 
-            // First group of projectiles (nearby, in a circle)
-            int miniProjectileCount = 4 + this.random.nextInt(8);
+            // Количество проектилей
+            int miniProjectileCount = 12 + this.random.nextInt(24);
+
             for (int i = 0; i < miniProjectileCount; i++) {
                 NetherFlameEntityMini miniProjectile = new NetherFlameEntityMini(
                         ModItemEntities.NETHER_FLAME_ENTITY_MINI.get(), this.level());
                 miniProjectile.setOwner(this.getOwner());
                 miniProjectile.setPos(this.getX(), this.getY(), this.getZ());
 
+                // Равномерное распределение по кругу с уменьшенным радиусом (0.25 вместо 0.5)
                 double angle = 2 * Math.PI * i / miniProjectileCount;
-                double offsetX = Math.cos(angle) * 0.5;
-                double offsetZ = Math.sin(angle) * 0.5;
-                double offsetY = 0.2 + this.random.nextDouble() * 0.3;
+                double offsetX = Math.cos(angle) * 0.25;  // Уменьшенный радиус
+                double offsetZ = Math.sin(angle) * 0.25;  // Уменьшенный радиус
 
-                Vec3 scatterDirection = new Vec3(offsetX, offsetY, offsetZ).add(hitDirection);
-                scatterDirection = scatterDirection.normalize().scale(0.6 + this.random.nextDouble() * 0.4);
+                // Небольшая вертикальная компонента
+                double offsetY = (this.random.nextDouble() - 0.5) * 0.15; // -0.075 до +0.075
+
+                Vec3 scatterDirection = new Vec3(offsetX, offsetY, offsetZ);
+
+                // Добавляем влияние направления попадания
+                scatterDirection = scatterDirection.add(
+                        hitDirection.x * 0.15,
+                        hitDirection.y * 0.1,
+                        hitDirection.z * 0.15
+                ).normalize();
+
+                // Скорость с вариативностью
+                double speed = 0.4 + this.random.nextDouble() * 0.3;
+                scatterDirection = scatterDirection.scale(speed);
 
                 miniProjectile.shoot(scatterDirection.x, scatterDirection.y, scatterDirection.z, 0.25f, 0.1f);
                 this.level().addFreshEntity(miniProjectile);
             }
 
-            // Sound and entity removal
+            // Звуковой эффект
             this.level().playSound(
                     null,
                     this.getX(), this.getY(), this.getZ(),
